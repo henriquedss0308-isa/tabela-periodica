@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tabela periódica interativa com os 118 elementos químicos e suas principais propriedades."
+    />
+    <meta name="theme-color" content="#f4f5f3" />
+    <title>Tabela Periódica Interativa</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23071321'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%2368e1fd'/%3E%3Cg fill='none' stroke='%2396a9ff' stroke-width='2'%3E%3Cellipse cx='32' cy='32' rx='25' ry='10'/%3E%3Cellipse cx='32' cy='32' rx='25' ry='10' transform='rotate(60 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='25' ry='10' transform='rotate(120 32 32)'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <h1>Tabela Periódica<br /> <span>Interativa</span></h1>
+          <p class="hero-description">
+            Pesquise, compare e descubra as propriedades que organizam todos os elementos conhecidos.
+          </p>
+        </div>
+
+        <div class="toolbar" aria-label="Ferramentas da tabela">
+          <label class="search-box" for="element-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z" />
+            </svg>
+            <input
+              id="element-search"
+              type="search"
+              placeholder="Busque por nome, símbolo ou número..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <kbd>/</kbd>
+          </label>
+          <p class="result-status" id="result-status" aria-live="polite">Mostrando todos os 118 elementos</p>
+        </div>
+      </header>
+
+      <section class="table-section" aria-labelledby="table-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Organização por número atômico</p>
+            <h2 id="table-heading">Os blocos da matéria</h2>
+          </div>
+          <p class="scroll-hint"><span>Arraste</span> para explorar →</p>
+        </div>
+
+        <div class="legend" id="legend" aria-label="Filtrar por classificação"></div>
+
+        <div class="table-scroll" tabindex="0" aria-label="Tabela periódica; role horizontalmente em telas pequenas">
+          <div class="periodic-table" id="periodic-table" aria-label="118 elementos da tabela periódica"></div>
+        </div>
+
+        <div class="interaction-tip">
+          <span class="tip-icon" aria-hidden="true">↗</span>
+          <span><strong>Selecione um elemento</strong> para ver propriedades físicas e atômicas.</span>
+        </div>
+      </section>
+
+      <footer>
+        <p>Dados de referência: <a href="https://www.sbq.org.br/blog/download-da-tabela-periodica-dos-elementos-sbq-2025/" target="_blank" rel="noreferrer">SBQ</a> e <a href="https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest" target="_blank" rel="noreferrer">PubChem</a>.</p>
+        <p>Valores previstos ou não determinados são identificados no painel.</p>
+      </footer>
+    </main>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside class="element-drawer" id="element-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-name" aria-hidden="true">
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Fechar detalhes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+      <div class="drawer-scroll">
+        <div class="atom-visual" aria-hidden="true">
+          <div class="atom-glow"></div>
+          <div class="orbit orbit-a"><i></i></div>
+          <div class="orbit orbit-b"><i></i></div>
+          <div class="orbit orbit-c"><i></i></div>
+          <div class="nucleus" id="detail-symbol">H</div>
+        </div>
+
+        <div class="detail-heading">
+          <p class="detail-number" id="detail-number">Elemento 1</p>
+          <h2 id="detail-name">Hidrogênio</h2>
+          <div class="detail-badges">
+            <span id="detail-category">Não metal</span>
+            <span id="detail-state">Gasoso</span>
+          </div>
+        </div>
+
+        <p class="detail-summary" id="detail-summary"></p>
+        <dl class="property-grid" id="property-grid"></dl>
+
+        <div class="electron-card">
+          <div>
+            <p>Configuração eletrônica</p>
+            <strong id="detail-configuration">1s¹</strong>
+          </div>
+          <span class="electron-dot" aria-hidden="true"></span>
+        </div>
+
+        <p class="data-note">As condições padrão e algumas propriedades de elementos superpesados são previsões teóricas.</p>
+      </div>
+    </aside>
+
+    <script src="elements-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
